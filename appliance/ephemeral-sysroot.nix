@@ -40,7 +40,12 @@ in
   config.boot.initrd.systemd.services.ephemeral-sysroot = {
     description = "format ephemeral sysroot for this boot";
     wantedBy = [ "initrd.target" ];
-    before = [ "sysroot.mount" ];
+    before = [
+      "sysroot.mount"
+      "shutdown.target"
+    ];
+    conflicts = [ "shutdown.target" ];
+    unitConfig.DefaultDependencies = false;
     path = with pkgs; [
       cryptsetup
       e2fsprogs
