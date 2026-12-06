@@ -59,6 +59,7 @@ in
 
     # image.repart is only reflected in the built systemd image
     image.repart = {
+      enable = true;
       name = config.system.image.id;
       split = true;
       partitions = {
