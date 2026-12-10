@@ -89,8 +89,6 @@
     "roothash=RoothashGoesHereRoothashGoesHereRoothashGoesHereRoothashGoesHere"
     # roothash= filled in after image build, see config.system.build.sysupdate-package
     "systemd.verity_root_options=restart-on-corruption"
-    "rd.emergency=reboot"
-    "rd.shell=0"
   ];
 
   system.build.sysupdate-package =
