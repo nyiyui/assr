@@ -91,7 +91,6 @@
     "systemd.verity_root_options=restart-on-corruption"
     "rd.emergency=reboot"
     "rd.shell=0"
-    "lockdown=confidentiality"
   ];
 
   system.build.sysupdate-package =
