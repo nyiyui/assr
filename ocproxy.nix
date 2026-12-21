@@ -144,8 +144,11 @@
     };
     environment.systemPackages = [
       (pkgs.writeShellScriptBin "ocproxy-provide-otp" ''
-        1>&2 echo "Enter OTP:"
-        tee ${lib.escapeShellArg config.assr.ocproxy.otp-fifo} > /dev/null
+        trap "stty $(stty -g)" EXIT
+        stty -echo
+        1>&2 echo "Enter OTP (no echo):"
+        read otp
+        echo $otp > test123
       '')
     ];
   };
