@@ -4,6 +4,7 @@
     ./repart.nix
     ./sysupdate.nix
     ./sysupdate-notify.nix
+    ./systemd-boot.nix
     ./ephemeral-sysroot.nix
   ];
 

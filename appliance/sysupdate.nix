@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  inherit (pkgs.stdenv.hostPlatform) efiArch;
+in
 {
   systemd.sysupdate = {
     enable = true;
@@ -70,8 +73,27 @@
           InstancesMax = 2;
         };
       };
+      "40-systemd-boot" = {
+        Transfer = {
+          ProtectVersion = "%A";
+        };
+        Source = {
+          Type = "regular-file";
+          Path = "/var/lib/updates/";
+          MatchPattern = "systemd-boot${efiArch}_@v.efi";
+        };
+        Target = {
+          Type = "regular-file";
+          Path = "/var/lib/assr-systemd-boot";
+          MatchPattern = "systemd-boot${efiArch}_@v.efi";
+          Mode = "0644";
+          InstancesMax = 2;
+        };
+      };
     };
   };
+
+  systemd.tmpfiles.rules = [ "d /var/lib/assr-systemd-boot 0755 root root -" ];
 
   boot.initrd.availableKernelModules = [
     "tpm_tis"
@@ -123,6 +145,8 @@
         echo -ne '\0' >> $TMPDIR/new-cmdline.txt
 
         objcopy --verbose --update-section .cmdline=$TMPDIR/new-cmdline.txt --set-section-flags .cmdline=contents,alloc,load,readonly,data $TMPDIR/${ukiFile} $out/${ukiFile}
+
+        cp ${config.systemd.package}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi $out/systemd-boot${efiArch}_${version}.efi
 
         cd $out
         sha256sum * > SHA256SUMS
